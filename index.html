@@ -193,7 +193,7 @@ const P=[
 ['Past member',[['Sayantan Mandal','Moiré materials']]]];
 const F=[['Everyone',/./],['Time crystals and driving',/time crystal|floquet|driven|freezing/i],['Fractons',/fracton|constrained|fragmentation/i],['Quantum chaos',/chaos/i],['Topology',/topolog|gauge/i],['Dynamics and localization',/dynamics|localization|thermal|non-equilibrium|dissipative/i],['Quantum information',/metrology|computation|tensor|quantum walk/i]];
 const pics={'Sathi Das':'sathi','Manojit Paramanik':'manojit','Dr. Sayan Choudhury':'sayan-2','Dr. Abhishodh Prakash':'abhishodh','Dr. Mahbub Rahaman':'mahbub','MD Jahid Akhtar Khan':'jahid','Ninad Padur Aithal':'ninad','Sayantan Mandal':'sayantan','Srividya N Vaidya':'srividya','Sanika Bhalchandra Peshkar':'sanika','SK Anisur':'anisur','Shobhit Khajuria':'shobhit','Priyadarshini Jingyasha':'priyadarshini','Kunal Singh':'kunal','Faraaz Ali':'faraaz','Debashish Dutta':'debashish','Shashank Mishra':'shashank','Akash Singh':'akash'};
-const face=n=>{if(pics[n])return`<img class="pic" src="team/${pics[n]}.jpg" alt="${n}" width="104" height="104">`;const w=n.replace(/^(Dr\.|MD) /,'').split(' ');return`<span class="pic" aria-hidden="true">${w[0][0]+w[w.length-1][0]}</span>`};
+const face=n=>{if(pics[n])return`<img class="pic" src="${pics[n]}.jpg" alt="${n}" width="104" height="104">`;const w=n.replace(/^(Dr\.|MD) /,'').split(' ');return`<span class="pic" aria-hidden="true">${w[0][0]+w[w.length-1][0]}</span>`};
 let pick=0;
 $('chips').innerHTML=F.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${f[0]}</button>`).join('');
 const list=()=>{const q=$('q').value.trim().toLowerCase();let n=0;
