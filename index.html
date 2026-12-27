@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QMNSP @ HRI</title>
+<link rel="icon" href="qmnsp-mark.svg" type="image/svg+xml">
+<meta name="claude:search" content="Website of QMNSP @ HRI, the Quantum Matter and Non-equilibrium Statistical Physics group at Harish-Chandra Research Institute, Prayagraj. Covers news, research themes, team and activities. Opens with a live simulation of a discrete time crystal on a teal and yellow ground; the team list can be searched and filtered by topic.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06232a);--ink:light-dark(#08262d,#e9f4f3);--soft:light-dark(#466067,#a5c0c3);--pale:light-dark(#deeeec,#0b323b);--line:light-dark(#b9d2d1,#23505a);--link:light-dark(#0b5f6e,#7fd6db);--teal:#0b4f5c;--deep:#04242c;--sun:#ffc933}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h2{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:700;font-stretch:88%}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.band{padding-block:clamp(48px,7vw,88px)}
+.lead{max-width:60ch;color:var(--soft);margin-top:12px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--teal);color:#fff}
+.hero a{color:#fff}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:14px}
+.top b{font-size:21px;font-weight:700}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{display:block}
+.top nav{margin-left:auto}.hri{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center}.hri img{display:block;width:68px;height:auto}
+@media(max-width:620px){.top nav{order:3;width:100%;margin:0}}
+.top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:clamp(22px,4vw,48px) 30px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:700;font-stretch:88%;text-wrap:balance}
+.intro p{font-size:18px}
+#tc{display:block;width:100%;height:clamp(220px,38vh,380px)}
+.ax{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding-block:8px 0}
+.ctl{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 48px;padding-block:18px 40px}
+.knobs{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.knobs label{display:flex;align-items:center;gap:10px;min-height:44px}
+.knobs input{accent-color:var(--sun)}
+#g{width:min(220px,44vw);height:44px}#j{width:22px;height:22px}
+.knobs button{font:inherit;min-height:44px;padding:6px 18px;border:0;border-radius:4px;background:var(--sun);color:var(--deep);font-weight:600;cursor:pointer}
+.knobs output{font-variant-numeric:tabular-nums;min-width:3ch}
+@media(max-width:760px){.intro,.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="home">
+<div class="in top"><a class="brand" href="#home"><img src="qmnsp-mark.svg" alt="" width="52" height="52"><b>QMNSP @ HRI</b></a><nav aria-label="Main"><a href="#news">News</a><a href="#research">Research</a><a href="#team">Team</a><a href="#activities">Activities</a></nav><a class="hri" href="http://www.hri.res.in/"><img src="hri-logo.png" alt="Harish-Chandra Research Institute"></a></div>
+<div class="in intro">
+<h1>Quantum Matter and Non-equilibrium Statistical Physics</h1>
+<p>We are theorists at the <a href="http://www.hri.res.in/">Harish-Chandra Research Institute</a> in Prayagraj, India. We study what many quantum particles do together, especially when they refuse to settle into equilibrium.</p>
+</div>
+<canvas id="tc" role="img" aria-label="Simulated chain of ten quantum spins over successive drive periods. Yellow is spin up, dark is spin down."></canvas>
+<div class="in">
+<div class="ax"><span>Ten spins, one per row. Yellow is up, dark is down.</span><span id="end"></span></div>
+<div class="ctl">
+<div class="knobs">
+<label for="g">Kick error <input type="range" id="g" min="0" max="20" value="5"><output id="go" for="g">5%</output></label>
+<label for="j"><input type="checkbox" id="j" checked> Spins interact</label>
+<button id="new" type="button">New random chain</button>
+</div>
+<p id="say" aria-live="polite"></p>
+</div></div>
+</header>
+
+<style>
+.news{background:var(--sun);color:var(--deep)}
+.news .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px 48px}
+.news ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.news h3{font-size:24px;line-height:1.15;font-weight:700;font-stretch:90%;margin-bottom:8px}
+@media(max-width:900px){.news .in,.news ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="news band" id="news"><div class="in"><h2>News</h2><ul>
+<li><h3>Prime Minister Early Career Research Grant</h3><p>Awarded to Dr. Abhishodh Prakash by ANRF.</p></li>
+<li><h3>Best Poster and Best Flash Talk</h3><p>Jahid Akhtar Khan (JRF) won both at YIMQCMP 2026, SINP Kolkata.</p></li>
+<li><h3>Best Poster</h3><p>Debashish Dutta (SRF) won at Quantum Peeks 2026, IIT Mandi.</p></li>
+</ul></div></section>
+
+<style>
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px;margin-top:40px}
+.themes svg{display:block;width:100%;height:auto;background:var(--pale);margin-bottom:16px}
+.themes h3{font-size:25px;line-height:1.15;font-weight:700;font-stretch:90%;margin-bottom:6px}
+svg .l{fill:none;stroke:var(--link);stroke-width:3}svg .t{fill:none;stroke:var(--line);stroke-width:2}
+svg .f{fill:var(--link)}svg .y{fill:var(--sun);stroke:var(--deep);stroke-width:1.5}svg .o{fill:var(--bg);stroke:var(--link);stroke-width:2}
+svg .h{fill:none;stroke:#e0a200;stroke-width:4}
+svg text{font:600 15px "Anek Latin",sans-serif;fill:var(--ink)}
+@media(max-width:900px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.themes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="in"><h2>Research</h2>
+<p class="lead">Our work spans phases beyond the textbook framework and the dynamics of isolated quantum systems, with links to ultracold-atom experiments, quantum simulators, quantum information and metrology.</p>
+<div class="themes" id="themes">
+<article><svg viewBox="0 0 320 170" aria-hidden="true"><path class="t" d="M30 15V145H300"/><path class="h" d="M75 45C130 55 160 80 185 105"/><circle class="y" cx="185" cy="105" r="8"/><text x="215" y="50">One phase</text><text x="48" y="128">Critical line ends</text></svg><h3>Exotic criticality</h3><p>Multiversality, unnecessary criticality and Landau-forbidden transitions, and the topological families of states behind them.</p></article>
+<article><svg viewBox="0 0 320 170" aria-hidden="true"><g id="fr"></g></svg><h3>Fractons</h3><p>Particles whose motion is restricted by multipole conservation, and the slow, unusual dynamics that follow.</p></article>
+<article><svg viewBox="0 0 320 170" aria-hidden="true"><g id="pq"></g></svg><h3>Programmable quantum matter</h3><p>Ultracold atoms, trapped ions and qubit arrays as tunable platforms for new quantum phases.</p></article>
+<article><svg viewBox="0 0 320 170" aria-hidden="true"><path class="l" d="M20 70V35H50V70H80V35H110V70H140V35H170V70H200V35H230V70H260V35H290V70"/><path class="h" d="M20 115C35 85 65 85 80 115S125 145 140 115S185 85 200 115S245 145 260 115S282 92 300 96"/><text x="20" y="24">Drive</text><text x="20" y="160">Response, at half the frequency</text></svg><h3>Driven quantum systems</h3><p>Floquet and quasi-periodic driving to engineer long-lived prethermal phases and time crystals.</p></article>
+<article><svg viewBox="0 0 320 170" aria-hidden="true"><path class="t" d="M30 15V145H300"/><path class="h" d="M30 30C55 60 70 68 100 66S160 70 295 68"/><path class="l" d="M30 30C55 110 85 138 130 140S220 142 295 142"/><text x="180" y="56">Remembers</text><text x="180" y="130">Thermalizes</text></svg><h3>Ergodicity and dynamics</h3><p>Thermalization, many-body localization and quantum quenches, including when isolated systems fail to equilibrate.</p></article>
+<article><svg viewBox="0 0 320 170" aria-hidden="true"><g id="en"></g></svg><h3>Entanglement and quantum information</h3><p>Symmetry-protected phases, anomalies and measurement-based quantum computation.</p></article>
+</div></div></section>
+
+<style>
+.team{background:var(--pale)}
+.find{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.find input,.find button{font:inherit;font-size:16px;min-height:44px;border-radius:4px;border:1.5px solid var(--link);background:var(--bg);color:var(--ink);padding:6px 14px}
+.find input{flex:1 1 240px}
+.find button{cursor:pointer}.find button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 48px;border-top:2px solid var(--link);padding-block:22px 34px}
+#people{margin-top:34px}.grp>h3{font-size:24px;line-height:1.15;font-stretch:90%}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.ppl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:start}
+.pic{width:104px;height:104px;border-radius:4px;object-fit:cover;display:grid;place-items:center;background:var(--teal);color:var(--sun);font-size:34px;font-weight:700}
+.ppl h4{margin:0;font-size:20px;line-height:1.2}.ppl p{color:var(--soft);line-height:1.4;margin:4px 0}
+.ppl a{display:inline-block;font-size:15px;padding:3px 0;margin-right:16px;overflow-wrap:anywhere}
+.ppl small{display:block;font-size:15px}
+@media(max-width:900px){.grp{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.ppl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="team band" id="team"><div class="in"><h2>Team</h2>
+<div class="find"><input id="q" type="search" placeholder="Search a name or topic" aria-label="Search the team"><span id="chips" style="display:contents"></span></div>
+<p id="cnt" class="lead" aria-live="polite"></p><div id="people"></div></div></section>
+
+<style>
+.act{background:var(--teal);color:#fff}.act a{color:#fff}
+.act .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px}
+.act h2{grid-column:1/-1}.act h3{font-size:20px;margin-bottom:8px}
+.big{font-size:clamp(34px,5vw,50px);line-height:1.05;font-weight:700;font-stretch:88%;color:var(--sun);margin-bottom:12px}
+.ttl{font-size:25px;line-height:1.2;font-weight:600;margin-bottom:12px;text-wrap:balance}
+.act .btn{display:inline-block;background:var(--sun);color:var(--deep);font-weight:600;text-decoration:none;padding:10px 18px;border-radius:4px;margin-top:16px}
+footer{background:var(--deep);color:#dcebea;padding-block:30px;font-size:15px}footer a{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between}
+@media(max-width:760px){.act .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="act band" id="activities"><div class="in"><h2>Activities</h2>
+<div><h3>Joint Condensed Matter Statistical Physics group meeting</h3><p class="big">Thursdays, 18:00</p><p>Every week, venue 213, HRI.</p><a class="btn" href="https://docs.google.com/spreadsheets/d/189S4rV-RhVqvIRdH4OskQ-rXKMZDQen5Bdm_ICyicRY/edit?gid=1927187756#gid=1927187756">See the schedule</a></div>
+<div><h3>Poster presentation</h3><p class="ttl">Janus kicked top: a systematic way to control chaos and a testbed for quantum metrology</p><p>Manojit Paramanik, at the ICTS program “Phases, Caustics, and Chaos: Classical and Quantum Aspects”.</p></div>
+</div></section>
+<footer><div class="in"><p>QMNSP group, <a href="http://www.hri.res.in/">Harish-Chandra Research Institute</a>, Prayagraj, India<br>Website maintained by Suraj Kumar Singh and Manojit Paramanik</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---- small theme drawings
+let s='';for(let y=0;y<4;y++)for(let x=0;x<8;x++)s+=`<circle class="t" cx="${34+x*36}" cy="${30+y*36}" r="3"/>`;
+$('fr').innerHTML=s+'<path class="l" d="M106 66H142M178 66H238M226 56L238 66L226 76"/><circle class="y" cx="106" cy="66" r="13"/><circle class="f" cx="142" cy="66" r="13"/><text x="101" y="71" style="fill:#04242c">+</text><text x="138" y="71" style="fill:var(--bg)">−</text><circle class="y" cx="70" cy="138" r="13"/><text x="65" y="143" style="fill:#04242c">+</text><text x="92" y="143">Alone, stuck</text><text x="180" y="50">Pairs move</text>';
+s='';const on='10110100101101011010110010110101';for(let i=0;i<32;i++)s+=`<circle class="${on[i]==='1'?'y':'o'}" cx="${34+i%8*36}" cy="${31+(i>>3)*36}" r="11"/>`;$('pq').innerHTML=s;
+s='';for(let i=0;i<5;i++){const x=28+i*60;s+=`<rect class="t" x="${x-14}" y="62" width="52" height="46" rx="23"/>`;if(i<4)s+=`<path class="h" d="M${x+24} 85H${x+60}"/>`}
+for(let i=0;i<5;i++){const x=28+i*60;s+=`<circle class="${i?'f':'y'}" cx="${x}" cy="85" r="8"/><circle class="${i<4?'f':'y'}" cx="${x+24}" cy="85" r="8"/>`}
+$('en').innerHTML=s+'<text x="14" y="42">Free edge spin</text><text x="205" y="142">Free edge spin</text>';
+
+// ---- exact simulation: disordered kicked Ising chain, state vector
+const N=10,D=1<<N,T=80;let phi,h,init,data;
+const roll=()=>{phi=Array.from({length:N-1},()=>-Math.PI*(.5+Math.random()));h=Array.from({length:N},()=>Math.PI*(2*Math.random()-1));init=0;for(let i=0;i<N;i++)if(Math.random()<.5)init|=1<<i;if(init===0||init===D-1)init=341};
+const run=(err,inter)=>{
+ const re=new Float64Array(D),im=new Float64Array(D),pc=new Float64Array(D),ps=new Float64Array(D);re[init]=1;
+ for(let k=0;k<D;k++){let a=0;for(let i=0;i<N;i++){const z=k>>i&1?-1:1;a+=h[i]/2*z;if(inter&&i<N-1)a+=phi[i]/4*z*(k>>(i+1)&1?-1:1)}pc[k]=Math.cos(a);ps[k]=-Math.sin(a)}
+ const c=Math.cos(Math.PI*(1-err)/2),n=Math.sin(Math.PI*(1-err)/2),out=[];
+ for(let t=0;t<=T;t++){
+  const m=new Float64Array(N);for(let k=0;k<D;k++){const p=re[k]*re[k]+im[k]*im[k];for(let i=0;i<N;i++)m[i]+=k>>i&1?-p:p}out.push(m);
+  for(let i=0;i<N;i++){const b=1<<i;for(let k=0;k<D;k++)if(!(k&b)){const l=k|b,a=re[k],e=im[k],f=re[l],g=im[l];re[k]=c*a+n*g;im[k]=c*e-n*f;re[l]=c*f+n*e;im[l]=c*g-n*a}}
+  for(let k=0;k<D;k++){const a=re[k],e=im[k];re[k]=a*pc[k]-e*ps[k];im[k]=a*ps[k]+e*pc[k]}
+ }return out};
+const mix=z=>{const A=[11,79,92],B=z>0?[255,201,51]:[4,36,44],w=Math.min(1,Math.abs(z));return`rgb(${A.map((a,i)=>Math.round(a+(B[i]-a)*w))})`};
+const cv=$('tc'),draw=()=>{const w=cv.clientWidth,H=cv.clientHeight,r=Math.min(2,devicePixelRatio||1),cols=w<600?30:w<1000?50:T;cv.width=w*r;cv.height=H*r;const x=cv.getContext('2d'),W=cv.width,Y=cv.height;
+ for(let t=0;t<cols;t++)for(let i=0;i<N;i++){x.fillStyle=mix(data[t][i]);const a=Math.round(t*W/cols),b=Math.round(i*Y/N);x.fillRect(a,b,Math.round((t+1)*W/cols)-a,Math.round((i+1)*Y/N)-b)}
+ $('end').textContent=`${cols} drive periods →`};
+const go=()=>{const e=+$('g').value,inter=$('j').checked;data=run(e/100,inter);$('go').textContent=e+'%';draw();
+ let o=0;for(let t=T-19;t<=T;t++)for(let i=0;i<N;i++)o+=data[t][i]*data[0][i]*(t%2?-1:1);o=Math.max(0,Math.round(o/(20*N)*100));
+ $('say').textContent=`${inter?'A discrete time crystal, simulated live.':'Without interactions there is no time crystal.'} Each kick should flip every spin; here each kick misses by ${e}%. After ${T} periods, ${o}% of the original two-beat rhythm is left. `+(e===0?'Add some error to test it.':inter?'Now switch interactions off and compare.':'Switch interactions back on and compare.')};
+$('g').oninput=go;$('j').onchange=go;$('new').onclick=()=>{roll();go()};
+roll();go();const ro=new ResizeObserver(draw);ro.observe(cv);
+
+// ---- team
+const P=[
+['Faculty',[
+['Dr. Sayan Choudhury','Periodically driven quantum systems, time crystals, quantum metrology, quantum chaos','sayanchoudhury','https://sites.google.com/cornell.edu/sayan/home','PhD, Cornell, USA'],
+['Dr. Abhishodh Prakash','Fractons, phase transitions and symmetry breaking','abhishodhprakash','https://sites.google.com/view/abhishodh/home','PhD, Stony Brook, USA']]],
+['Postdoctoral fellow',[
+['Dr. Mahbub Rahaman','Many-body localization, quantum scars, Hilbert-space fragmentation, Floquet systems, time crystals, topological phases, quantum metrology, neural-network methods','mahbubrahaman','https://rahmahi.github.io/','PhD, University of Burdwan, India']]],
+['Doctoral students',[
+['Sathi Das','Non-equilibrium dynamics, dynamical freezing, time crystals, dissipative systems','sathidas'],
+['Priyadarshini Jingyasha','Quantum chaos','priyadarshinijingyasha'],
+['Akash Singh','Fractons, constrained many-body systems','akashsingh'],
+['Faraaz Ali','Topological families, gauge theories','faraazali'],
+['MD Jahid Akhtar Khan','Strong correlations stabilized by spatial texture, topological textures in trivial gapped phases','jahidakhtarkhan'],
+['Shobhit Khajuria','Tensor networks, topological families','shobhitkhajuria'],
+['Debashish Dutta','Non-Hermitian physics, quasi-probability distributions, quantum computation','debashishdutta'],
+['SK Anisur','Discrete time crystals, quantum walks under Hermitian and non-Hermitian evolution','skanisur'],
+['Kunal Singh','Non-equilibrium dynamics of many-body systems, SU(N) Fermi–Hubbard systems','kunalsingh'],
+['Shashank Mishra','Many-body dynamics, Floquet systems, non-equilibrium phase transitions, quantum chaos and scrambling, open quantum systems','shashankmishra']]],
+['Master’s thesis students',[
+['Manojit Paramanik','Dissipative quantum chaos, thermalization, many-body localization on random regular graphs, chaos-enhanced quantum metrology','manojitparamanik','https://sites.google.com/view/manojitquantum/home'],
+['Ninad Padur Aithal','Fractons, cosmological attractors','ninadpaithal'],
+['Sanika Bhalchandra Peshkar','Fracton systems, non-equilibrium statistical mechanics'],
+['Srividya N Vaidya','Condensed matter and many-body systems']]],
+['Past member',[['Sayantan Mandal','Moiré materials']]]];
+const F=[['Everyone',/./],['Time crystals and driving',/time crystal|floquet|driven|freezing/i],['Fractons',/fracton|constrained|fragmentation/i],['Quantum chaos',/chaos/i],['Topology',/topolog|gauge/i],['Dynamics and localization',/dynamics|localization|thermal|non-equilibrium|dissipative/i],['Quantum information',/metrology|computation|tensor|quantum walk/i]];
+const pics={'Sathi Das':'sathi','Manojit Paramanik':'manojit','Dr. Sayan Choudhury':'sayan-2','Dr. Abhishodh Prakash':'abhishodh','Dr. Mahbub Rahaman':'mahbub','MD Jahid Akhtar Khan':'jahid','Ninad Padur Aithal':'ninad','Sayantan Mandal':'sayantan','Srividya N Vaidya':'srividya','Sanika Bhalchandra Peshkar':'sanika','SK Anisur':'anisur','Shobhit Khajuria':'shobhit','Priyadarshini Jingyasha':'priyadarshini','Kunal Singh':'kunal','Faraaz Ali':'faraaz','Debashish Dutta':'debashish','Shashank Mishra':'shashank','Akash Singh':'akash'};
+const face=n=>{if(pics[n])return`<img class="pic" src="team/${pics[n]}.jpg" alt="${n}" width="104" height="104">`;const w=n.replace(/^(Dr\.|MD) /,'').split(' ');return`<span class="pic" aria-hidden="true">${w[0][0]+w[w.length-1][0]}</span>`};
+let pick=0;
+$('chips').innerHTML=F.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="${!i}">${f[0]}</button>`).join('');
+const list=()=>{const q=$('q').value.trim().toLowerCase();let n=0;
+ $('people').innerHTML=P.map(([g,m])=>{const r=m.filter(p=>F[pick][1].test(p[1])&&(p[0]+' '+p[1]).toLowerCase().includes(q));n+=r.length;return r.length?`<div class="grp"><h3>${g}</h3><div class="ppl">${r.map(p=>`<div>${face(p[0])}<div><h4>${p[0]}</h4>${p[4]?`<small>${p[4]}</small>`:''}<p>${p[1]}</p>${p[2]?`<a href="mailto:${p[2]}@hri.res.in">${p[2]}@hri.res.in</a>`:''}${p[3]?`<a href="${p[3]}">Webpage</a>`:''}</div></div>`).join('')}</div></div>`:''}).join('');
+ $('cnt').textContent=n?(pick||q?`${n} ${n===1?'person':'people'} found`:'Faculty, postdoc and students, with what each of them works on.'):'No one matches. Try another word or choose Everyone.'};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.i;for(const c of $('chips').children)c.setAttribute('aria-pressed',c===b);list()};
+$('q').oninput=list;list();
+}
+</script>
+</body></html>
